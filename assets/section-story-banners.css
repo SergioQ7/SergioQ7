@@ -1,0 +1,505 @@
+/* ================================================================
+   STORY BANNERS — Intuitive Boutique (Ropa femenina)
+   Mobile  → Full-screen scroll-snap stories (Instagram ratio)
+   Desktop → 3 cards inside one unified banner container
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   Section wrapper
+   ---------------------------------------------------------------- */
+.story-banners-section {
+  padding-top: var(--section-padding-top);
+  padding-bottom: var(--section-padding-bottom);
+}
+
+/* ================================================================
+   DESKTOP LAYOUT  (≥990px)
+   ================================================================ */
+
+/* Hide mobile track on desktop */
+.story-banners__mobile-track {
+  display: none;
+}
+
+/* Heading */
+.story-banners__heading-wrapper {
+  text-align: center;
+  margin-bottom: 2.8rem;
+}
+
+.story-banners__heading {
+  margin: 0 0 0.8rem;
+  line-height: 1.2;
+}
+
+.story-banners__subheading {
+  margin: 0;
+  font-size: 1.6rem;
+  color: rgba(var(--color-foreground), 0.6);
+  letter-spacing: 0.03em;
+}
+
+/* Unified card container */
+.story-banners__cards-container {
+  display: flex;
+  gap: var(--card-gap, 12px);
+  background: var(--container-bg, #f5f0eb);
+  padding: var(--container-padding, 20px);
+  border-radius: var(--container-radius, 28px);
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.06),
+    0 2px 4px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* Individual card */
+.story-banners__card {
+  position: relative;
+  flex: 1;
+  height: var(--desktop-height, 600px);
+  border-radius: var(--card-radius, 16px);
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+
+  /* Hover expand effect */
+  transition:
+    flex 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+
+.story-banners__card:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-color, #c89b7b);
+  z-index: 2;
+}
+
+/* Expand on hover */
+.story-banners__cards-container:has(.story-banners__card:hover)
+  .story-banners__card:hover {
+  flex: 1.75;
+}
+
+.story-banners__cards-container:has(.story-banners__card:hover)
+  .story-banners__card:not(:hover) {
+  flex: 0.625;
+}
+
+/* JS fallback */
+.story-banners__cards-container.has-active
+  .story-banners__card.is-active {
+  flex: 1.75;
+}
+
+.story-banners__cards-container.has-active
+  .story-banners__card:not(.is-active) {
+  flex: 0.625;
+}
+
+/* Card image */
+.story-banners__card-image-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.story-banners__card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.05);
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+
+.story-banners__card:hover .story-banners__card-image {
+  transform: scale(1);
+}
+
+/* Placeholder SVG */
+.story-banners__card-image-wrap .placeholder-svg {
+  width: 100%;
+  height: 100%;
+  background: #e8e0d8;
+}
+
+/* Card overlay */
+.story-banners__card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 30%,
+    rgba(0, 0, 0, calc(var(--overlay-opacity) + 0.3)) 100%
+  );
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.story-banners__card:hover .story-banners__card-overlay {
+  opacity: 1.15;
+}
+
+/* Number badge */
+.story-banners__card-number {
+  position: absolute;
+  top: 1.6rem;
+  left: 1.8rem;
+  z-index: 3;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease;
+}
+
+.story-banners__card:hover .story-banners__card-number {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Card content */
+.story-banners__card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 2.4rem 2rem 2.4rem;
+  color: var(--text-color, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transform: translateY(6px);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.story-banners__card:hover .story-banners__card-content {
+  transform: translateY(0);
+}
+
+/* Tag */
+.story-banners__card-tag {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-color, #c89b7b);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s ease 0.05s,
+    transform 0.35s ease 0.05s;
+}
+
+.story-banners__card:hover .story-banners__card-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Title */
+.story-banners__card-title {
+  font-size: clamp(1.8rem, 2vw, 2.6rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+/* Subtitle */
+.story-banners__card-subtitle {
+  font-size: 1.4rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease 0.1s,
+    transform 0.35s ease 0.1s;
+}
+
+.story-banners__card:hover .story-banners__card-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Button */
+.story-banners__card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.8rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--button-bg, #ffffff);
+  color: var(--button-text-color, #1a1a1a);
+  border-radius: 100px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  width: fit-content;
+  margin-top: 0.4rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.35s ease 0.15s,
+    transform 0.35s ease 0.15s,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.story-banners__card:hover .story-banners__card-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-banners__card-btn:hover {
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.story-banners__card-btn-icon {
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.story-banners__card-btn:hover .story-banners__card-btn-icon {
+  transform: translateX(3px);
+}
+
+/* ================================================================
+   MOBILE LAYOUT  (≤989px) — Instagram Story format
+   ================================================================ */
+@media screen and (max-width: 989px) {
+
+  /* Hide desktop layout on mobile */
+  .story-banners__desktop-wrapper {
+    display: none;
+  }
+
+  /* Section resets */
+  .story-banners-section {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Scroll-snap track */
+  .story-banners__mobile-track {
+    display: block;
+    height: 100svh; /* Full viewport height like Instagram story */
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+
+    /* Hide scrollbar visually */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .story-banners__mobile-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Each story slide */
+  .story-banners__story {
+    position: relative;
+    height: 100svh;
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+
+  /* Story image */
+  .story-banners__story-image-wrap {
+    position: absolute;
+    inset: 0;
+  }
+
+  .story-banners__story-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* Show face/top of model */
+    display: block;
+  }
+
+  .story-banners__story-image-wrap .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    background: #e8e0d8;
+  }
+
+  /* Gradient overlay — stronger at bottom for content readability */
+  .story-banners__story-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.08) 0%,
+      rgba(0, 0, 0, 0) 35%,
+      rgba(0, 0, 0, 0.15) 60%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+    z-index: 1;
+  }
+
+  /* Progress dots (top of screen, like stories) */
+  .story-banners__story-dots {
+    position: absolute;
+    top: env(safe-area-inset-top, 1.6rem);
+    left: 1.6rem;
+    right: 1.6rem;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 10;
+    padding-top: 1.2rem;
+  }
+
+  .story-banners__story-dot {
+    flex: 1;
+    height: 3px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.4);
+    transition: background 0.2s ease;
+  }
+
+  .story-banners__story-dot.is-active {
+    background: #ffffff;
+  }
+
+  /* Content at bottom */
+  .story-banners__story-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 2.4rem 2.4rem calc(env(safe-area-inset-bottom, 0px) + 7rem);
+    color: var(--text-color, #ffffff);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .story-banners__story-tag {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-color, #c89b7b);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .story-banners__story-title {
+    font-size: clamp(2.6rem, 8vw, 3.6rem);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.1;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+
+  .story-banners__story-subtitle {
+    font-size: 1.5rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.5;
+    max-width: 28rem;
+  }
+
+  /* CTA button — full width, pill */
+  .story-banners__story-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.3rem 2.4rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--button-bg, #ffffff);
+    color: var(--button-text-color, #1a1a1a);
+    border-radius: 100px;
+    cursor: pointer;
+    margin-top: 0.8rem;
+    width: fit-content;
+    letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .story-banners__story-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Scroll cue (first slide) */
+  .story-banners__scroll-cue {
+    position: absolute;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 2.4rem);
+    right: 2.4rem;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    animation: story-cue-bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes story-cue-bounce {
+    0%, 100% { transform: translateY(0); opacity: 0.7; }
+    50%       { transform: translateY(5px); opacity: 1; }
+  }
+}
+
+/* ================================================================
+   TABLET (750px–989px) — keep stories but slightly less height
+   ================================================================ */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .story-banners__story-title {
+    font-size: 4rem;
+  }
+
+  .story-banners__story-content {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* ================================================================
+   ACCESSIBILITY — Reduced motion
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .story-banners__card,
+  .story-banners__card-image,
+  .story-banners__card-overlay,
+  .story-banners__card-content,
+  .story-banners__card-tag,
+  .story-banners__card-subtitle,
+  .story-banners__card-btn,
+  .story-banners__card-btn-icon {
+    transition: none !important;
+  }
+
+  .story-banners__card-tag,
+  .story-banners__card-subtitle,
+  .story-banners__card-btn {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .story-banners__scroll-cue {
+    animation: none;
+  }
+}
