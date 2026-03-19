@@ -1,0 +1,283 @@
+{{ 'section-interactive-banners.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="interactive-banners-section"
+  id="section-{{ section.id }}"
+  style="
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    --text-color: {{ section.settings.text_color }};
+    --button-bg: {{ section.settings.button_bg }};
+    --button-text: {{ section.settings.button_text_color }};
+    --button-border: {{ section.settings.button_border_color }};
+    --banner-height: {{ section.settings.banner_height }}px;
+  "
+>
+  {%- if section.settings.section_title != blank -%}
+    <div class="interactive-banners__heading-wrapper page-width">
+      <h2 class="interactive-banners__heading {{ section.settings.heading_size }}">
+        {{ section.settings.section_title | escape }}
+      </h2>
+      {%- if section.settings.section_subtitle != blank -%}
+        <p class="interactive-banners__subheading">{{ section.settings.section_subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="interactive-banners__container" role="list">
+    {%- for block in section.blocks -%}
+      <div
+        class="interactive-banners__item"
+        role="listitem"
+        {{ block.shopify_attributes }}
+        {%- if block.settings.link != blank -%}
+          tabindex="0"
+          data-href="{{ block.settings.link }}"
+        {%- endif -%}
+      >
+        {%- if block.settings.image != blank -%}
+          <div class="interactive-banners__image-wrapper">
+            {{
+              block.settings.image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                class: 'interactive-banners__image',
+                widths: '400, 600, 800, 1000, 1200',
+                sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw'
+            }}
+          </div>
+        {%- else -%}
+          <div class="interactive-banners__image-wrapper interactive-banners__image-wrapper--placeholder">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg interactive-banners__image' }}
+          </div>
+        {%- endif -%}
+
+        <div class="interactive-banners__overlay"></div>
+
+        <div class="interactive-banners__content">
+          {%- if block.settings.tag != blank -%}
+            <span class="interactive-banners__tag">{{ block.settings.tag | escape }}</span>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="interactive-banners__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.subtitle != blank -%}
+            <p class="interactive-banners__subtitle">{{ block.settings.subtitle | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            <div class="interactive-banners__button-wrapper">
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" class="interactive-banners__button">
+                  {{ block.settings.button_label | escape }}
+                  <span class="interactive-banners__button-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </a>
+              {%- else -%}
+                <span class="interactive-banners__button">
+                  {{ block.settings.button_label | escape }}
+                  <span class="interactive-banners__button-arrow" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<script src="{{ 'section-interactive-banners.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Banners Interactivos",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Título de la sección",
+      "default": "Explora Nuestra Colección"
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Subtítulo de la sección",
+      "default": "Descubre piezas únicas seleccionadas con amor"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Tamaño del título",
+      "options": [
+        { "value": "h2", "label": "Mediano" },
+        { "value": "h1", "label": "Grande" },
+        { "value": "h0", "label": "Extragrande" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "header",
+      "content": "Estilo de banners"
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "label": "Altura de los banners",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 580
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Opacidad del overlay (oscurecer imagen)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color del texto",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Color de fondo del botón",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Color del texto del botón",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Color del borde del botón",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaciado superior",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaciado inferior",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen del banner"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Etiqueta (ej: Nuevo, Sale, Destacado)",
+          "default": "Colección"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título del banner",
+          "default": "Nombre de la categoría"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Descripción breve",
+          "default": "Descubre piezas únicas"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Texto del botón",
+          "default": "Ver colección"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Enlace del banner"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banners Interactivos",
+      "blocks": [
+        {
+          "type": "banner",
+          "settings": {
+            "tag": "Nuevo",
+            "title": "Joyería Artesanal",
+            "subtitle": "Piezas únicas con alma",
+            "button_label": "Explorar"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "tag": "Favorito",
+            "title": "Cristales & Gemas",
+            "subtitle": "Energía y belleza natural",
+            "button_label": "Descubrir"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "tag": "Especial",
+            "title": "Sets de Regalo",
+            "subtitle": "El regalo perfecto para ella",
+            "button_label": "Ver más"
+          }
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

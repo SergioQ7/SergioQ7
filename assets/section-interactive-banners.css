@@ -1,0 +1,356 @@
+/* ============================================================
+   INTERACTIVE BANNERS — Intuitive Boutique
+   Compatible con Dawn theme de Shopify
+   ============================================================ */
+
+.interactive-banners-section {
+  padding-top: var(--section-padding-top);
+  padding-bottom: var(--section-padding-bottom);
+  overflow: hidden;
+}
+
+/* ---------- Heading ---------- */
+.interactive-banners__heading-wrapper {
+  text-align: center;
+  margin-bottom: 3.2rem;
+}
+
+.interactive-banners__heading {
+  margin: 0 0 0.8rem;
+  line-height: 1.2;
+}
+
+.interactive-banners__subheading {
+  margin: 0;
+  font-size: 1.6rem;
+  color: rgba(var(--color-foreground), 0.65);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Container ---------- */
+.interactive-banners__container {
+  display: flex;
+  width: 100%;
+  height: var(--banner-height, 580px);
+  gap: 0;
+  overflow: hidden;
+}
+
+/* ---------- Individual banner ---------- */
+.interactive-banners__item {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    flex 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s ease;
+  outline: none;
+}
+
+.interactive-banners__item:focus-visible {
+  box-shadow: inset 0 0 0 3px rgb(var(--color-button));
+  z-index: 2;
+}
+
+/* Expanded state */
+.interactive-banners__container:has(.interactive-banners__item:hover)
+  .interactive-banners__item:not(:hover) {
+  flex: 0.45;
+}
+
+.interactive-banners__container:has(.interactive-banners__item:hover)
+  .interactive-banners__item:hover {
+  flex: 2.1;
+}
+
+/* Fallback for browsers without :has() */
+.interactive-banners__item.is-expanded {
+  flex: 2.1;
+}
+
+.interactive-banners__container.has-hovered
+  .interactive-banners__item:not(.is-expanded) {
+  flex: 0.45;
+}
+
+/* ---------- Image ---------- */
+.interactive-banners__image-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.interactive-banners__image-wrapper--placeholder {
+  background: #f0ece8;
+}
+
+.interactive-banners__image-wrapper--placeholder svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.interactive-banners__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+
+.interactive-banners__item:hover .interactive-banners__image {
+  transform: scale(1);
+}
+
+/* ---------- Overlay ---------- */
+.interactive-banners__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, calc(var(--overlay-opacity) * 0.8)) 45%,
+    rgba(0, 0, 0, calc(var(--overlay-opacity) * 0.4)) 100%
+  );
+  transition: opacity 0.45s ease;
+  z-index: 1;
+}
+
+.interactive-banners__item:hover .interactive-banners__overlay {
+  opacity: 0.92;
+}
+
+/* ---------- Content ---------- */
+.interactive-banners__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 3.2rem 2.8rem;
+  color: var(--text-color, #ffffff);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  transform: translateY(0.6rem);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-banners__item:hover .interactive-banners__content {
+  transform: translateY(0);
+}
+
+/* Tag */
+.interactive-banners__tag {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s ease 0.05s,
+    transform 0.4s ease 0.05s;
+}
+
+.interactive-banners__item:hover .interactive-banners__tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Title */
+.interactive-banners__title {
+  font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.15;
+  color: var(--text-color, #ffffff);
+  letter-spacing: -0.01em;
+  /* On non-hovered: rotated slightly for compact view */
+  writing-mode: horizontal-tb;
+  white-space: normal;
+  transition:
+    font-size 0.4s ease,
+    letter-spacing 0.4s ease;
+}
+
+/* Compact title for non-active banners */
+.interactive-banners__container.has-hovered
+  .interactive-banners__item:not(.is-expanded)
+  .interactive-banners__title {
+  font-size: clamp(1.4rem, 1.8vw, 2rem);
+}
+
+/* Subtitle */
+.interactive-banners__subtitle {
+  font-size: 1.5rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  max-width: 28rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.4s ease 0.1s,
+    transform 0.4s ease 0.1s;
+}
+
+.interactive-banners__item:hover .interactive-banners__subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Button */
+.interactive-banners__button-wrapper {
+  margin-top: 0.8rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s ease 0.15s,
+    transform 0.4s ease 0.15s;
+}
+
+.interactive-banners__item:hover .interactive-banners__button-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.interactive-banners__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  background: var(--button-bg, #ffffff);
+  color: var(--button-text, #1a1a1a);
+  border: 1.5px solid var(--button-border, #ffffff);
+  border-radius: 100px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.interactive-banners__button:hover {
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+  transform: translateX(3px);
+  box-shadow: none;
+}
+
+.interactive-banners__button-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.interactive-banners__button:hover .interactive-banners__button-arrow {
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet
+   ============================================================ */
+@media screen and (max-width: 989px) {
+  .interactive-banners__container {
+    height: auto;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 0 1.6rem;
+  }
+
+  .interactive-banners__item {
+    flex: none !important;
+    width: 100%;
+    height: 36rem;
+    border-radius: 1.6rem;
+    overflow: hidden;
+  }
+
+  .interactive-banners__item:hover .interactive-banners__image {
+    transform: scale(1.02);
+  }
+
+  /* Always show content on mobile/tablet */
+  .interactive-banners__tag,
+  .interactive-banners__subtitle,
+  .interactive-banners__button-wrapper {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .interactive-banners__content {
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile
+   ============================================================ */
+@media screen and (max-width: 749px) {
+  .interactive-banners__item {
+    height: 28rem;
+  }
+
+  .interactive-banners__content {
+    padding: 2rem 2rem;
+  }
+
+  .interactive-banners__title {
+    font-size: 2rem;
+  }
+
+  .interactive-banners__subtitle {
+    font-size: 1.4rem;
+  }
+
+  .interactive-banners__heading-wrapper {
+    padding: 0 1.6rem;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY — Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .interactive-banners__item,
+  .interactive-banners__image,
+  .interactive-banners__overlay,
+  .interactive-banners__content,
+  .interactive-banners__tag,
+  .interactive-banners__subtitle,
+  .interactive-banners__button-wrapper,
+  .interactive-banners__button,
+  .interactive-banners__button-arrow {
+    transition: none !important;
+  }
+
+  .interactive-banners__tag,
+  .interactive-banners__subtitle,
+  .interactive-banners__button-wrapper {
+    opacity: 1;
+    transform: none;
+  }
+}
